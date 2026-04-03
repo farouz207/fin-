@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Apex Dynamis — ORC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--apex:#560075;--apex-glow:#c400ff;--gold:#f5c518;--white:#fff;--dark:#0a0010;--card:#130020;--text:#e0c8f0;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.45;}
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:8000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.intro-line{width:0;height:1px;background:linear-gradient(to right,transparent,var(--apex-glow),transparent);position:absolute;top:50%;left:50%;transform:translateX(-50%);animation:introLine .6s ease .3s forwards;}
+@keyframes introLine{to{width:80vw;}}
+.intro-logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,10vw,8rem);letter-spacing:6px;color:transparent;-webkit-text-stroke:1px rgba(196,0,255,.3);opacity:0;animation:introLogo .8s ease .8s forwards;text-align:center;}
+.intro-logo span{color:var(--apex-glow);-webkit-text-stroke:0;}
+@keyframes introLogo{to{opacity:1;-webkit-text-stroke:1px rgba(196,0,255,.55);}}
+.intro-sub{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:5px;color:rgba(196,0,255,.6);text-transform:uppercase;margin-top:1rem;opacity:0;animation:introSub .6s ease 1.4s forwards;text-align:center;padding:0 1rem;}
+@keyframes introSub{to{opacity:1;}}
+.intro-bar{position:absolute;bottom:0;left:0;height:3px;width:0;background:linear-gradient(to right,var(--apex),var(--apex-glow));animation:introBar 1.8s ease .5s forwards;}
+@keyframes introBar{to{width:100%;}}
+.intro-corner{position:absolute;width:26px;height:26px;border-color:var(--apex-glow);border-style:solid;opacity:0;animation:introCorner .4s ease 1.8s forwards;}
+.intro-corner.tl{top:1.5rem;left:1.5rem;border-width:2px 0 0 2px;}.intro-corner.tr{top:1.5rem;right:1.5rem;border-width:2px 2px 0 0;}
+.intro-corner.bl{bottom:1.5rem;left:1.5rem;border-width:0 0 2px 2px;}.intro-corner.br{bottom:1.5rem;right:1.5rem;border-width:0 2px 2px 0;}
+@keyframes introCorner{to{opacity:1;}}
+#intro.out{animation:introFade .7s ease forwards;}
+@keyframes introFade{to{opacity:0;visibility:hidden;}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,0,16,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(196,0,255,.12);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--white);}
+.nav-logo span{color:var(--apex-glow);}
+.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--apex-glow);transition:width .3s;}
+.nav-links a:hover{color:var(--apex-glow);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--apex)!important;color:var(--white)!important;padding:.42rem 1rem;border-radius:4px;border:1px solid var(--apex-glow)!important;transition:all .3s!important;white-space:nowrap;}
+.nav-cta:hover{background:var(--apex-glow)!important;box-shadow:0 0 20px rgba(196,0,255,.5);}
+.nav-cta::after{display:none!important;}
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:6px;background:rgba(196,0,255,.08);border:1px solid rgba(196,0,255,.2);border-radius:8px;width:38px;height:38px;transition:all .3s;}
+.hamburger:hover{background:rgba(196,0,255,.18);border-color:rgba(196,0,255,.4);}
+.hamburger span{display:block;width:16px;height:2px;background:var(--text);transition:all .35s;border-radius:2px;margin:0 auto;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+/* MOBILE MENU */
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:690;backdrop-filter:blur(4px);}
+.mob-overlay.open{display:block;}
+.mob-menu{position:fixed;top:0;right:0;bottom:0;width:260px;background:linear-gradient(160deg,#0d0018,#1a0030);border-left:1px solid rgba(196,0,255,.18);z-index:695;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.mob-menu.open{transform:translateX(0);}
+.mm-head{padding:1.2rem 1.4rem;border-bottom:1px solid rgba(196,0,255,.1);display:flex;align-items:center;justify-content:space-between;}
+.mm-logo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--white);}
+.mm-logo span{color:var(--apex-glow);}
+.mm-close{background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4);font-size:.95rem;cursor:pointer;border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.mm-close:hover{border-color:var(--apex-glow);color:var(--apex-glow);}
+.mm-nav{flex:1;padding:.8rem 0;overflow-y:auto;}
+.mm-nav a{display:flex;align-items:center;gap:.8rem;padding:.72rem 1.4rem;color:rgba(255,255,255,.6);text-decoration:none;font-size:.84rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:all .22s;border-right:2px solid transparent;}
+.mm-nav a:hover{color:var(--white);background:rgba(196,0,255,.07);border-right-color:var(--apex-glow);padding-left:1.8rem;}
+.mm-icon{font-size:.82rem;width:18px;text-align:center;opacity:.6;}
+.mm-nav a:hover .mm-icon{opacity:1;}
+.mm-sep{height:1px;background:rgba(196,0,255,.08);margin:.4rem 1.4rem;}
+.mm-cta{margin:1rem 1.4rem 1.4rem;background:linear-gradient(135deg,var(--apex),var(--apex-glow));color:var(--white);padding:.82rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;display:block;text-align:center;transition:all .3s;box-shadow:0 4px 18px rgba(196,0,255,.3);}
+.mm-cta:hover{transform:translateY(-1px);box-shadow:0 6px 26px rgba(196,0,255,.5);}
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:8rem 1.5rem 4rem;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(86,0,117,.5) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(196,0,255,.15) 0%,transparent 60%),radial-gradient(ellipse 30% 30% at 20% 70%,rgba(245,197,24,.08) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(196,0,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(196,0,255,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(86,0,117,.3);border:1px solid rgba(196,0,255,.4);border-radius:50px;padding:.4rem 1.2rem;font-size:.74rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--apex-glow);margin-bottom:2rem;animation:fadeDown .8s ease both;}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--apex-glow);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,12vw,9rem);line-height:.9;letter-spacing:4px;color:var(--white);animation:fadeUp 1s ease .2s both;}
+h1 .glow{color:var(--apex-glow);text-shadow:0 0 40px rgba(196,0,255,.6),0 0 80px rgba(196,0,255,.3);}
+.hero-slogan{font-size:clamp(.82rem,2vw,1.08rem);color:var(--text);font-style:italic;font-weight:300;max-width:560px;margin:1.5rem auto 0;opacity:.85;animation:fadeUp 1s ease .4s both;}
+.hero-slogan em{color:var(--gold);font-style:normal;font-weight:600;}
+.hero-slogan::after{content:'|';color:var(--apex-glow);animation:blink 1s step-end infinite;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-btns{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s ease .6s both;}
+.btn-primary{background:var(--apex-glow);color:var(--white);padding:.85rem 2rem;border-radius:6px;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;position:relative;overflow:hidden;animation:btnGlow 2.5s ease-in-out infinite;transition:transform .3s,box-shadow .3s;}
+.btn-primary:hover{transform:translateY(-2px);animation:none;box-shadow:0 0 50px rgba(196,0,255,.8);}
+@keyframes btnGlow{0%,100%{box-shadow:0 0 30px rgba(196,0,255,.4);}50%{box-shadow:0 0 60px rgba(196,0,255,.8),0 0 100px rgba(196,0,255,.3);}}
+.btn-secondary{background:transparent;color:var(--white);padding:.85rem 2rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.3);transition:all .3s;cursor:pointer;position:relative;overflow:hidden;}
+.btn-secondary:hover{border-color:var(--apex-glow);color:var(--apex-glow);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--apex-glow);padding:.8rem 2rem;border-radius:6px;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--apex-glow);transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;position:relative;overflow:hidden;}
+.btn-outline:hover{background:rgba(196,0,255,.1);transform:translateY(-2px);box-shadow:0 0 20px rgba(196,0,255,.3);}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s ease .8s both;}
+.stat{text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--apex-glow);line-height:1;}
+.stat-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:var(--text);opacity:.6;margin-top:.3rem;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.4;animation:bounce 2s infinite;}
+.hero-scroll span{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;}
+.hero-scroll::after{content:'';width:1px;height:32px;background:linear-gradient(to bottom,var(--apex-glow),transparent);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+#hero::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,rgba(196,0,255,.4),transparent);animation:scanLine 4s linear infinite;pointer-events:none;}
+@keyframes scanLine{0%{top:0%;opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{top:100%;opacity:0;}}
+/* SECTIONS */
+section{padding:5rem 2.5rem;max-width:1200px;margin:0 auto;}
+.section-label{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--apex-glow);letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem;opacity:.8;}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:3px;color:var(--white);line-height:1;margin-bottom:.9rem;}
+.section-desc{font-size:.93rem;color:var(--text);opacity:.7;max-width:500px;line-height:1.7;margin-bottom:2.5rem;}
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(196,0,255,.22),transparent);}
+/* COMPETITION */
+#competition{background:linear-gradient(135deg,rgba(19,0,32,.7),rgba(86,0,117,.06));border-top:1px solid rgba(196,0,255,.08);border-bottom:1px solid rgba(196,0,255,.08);}
+.compet-intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:2rem;}
+.compet-text p{font-size:.92rem;color:var(--text);opacity:.75;line-height:1.8;margin-bottom:.9rem;}
+.compet-text p strong{color:var(--white);}
+.compet-highlight{background:var(--card);border:1px solid rgba(196,0,255,.18);border-radius:12px;padding:1.4rem;border-left:3px solid var(--apex-glow);margin-top:1rem;}
+.compet-highlight-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--apex-glow);margin-bottom:.5rem;}
+.compet-highlight p{font-size:.83rem;color:var(--text);opacity:.68;line-height:1.6;}
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.challenge-card{background:var(--card);border:1px solid rgba(196,0,255,.1);border-radius:12px;padding:1.2rem;display:flex;gap:.9rem;align-items:flex-start;transition:all .3s;}
+.challenge-card:hover{border-color:rgba(196,0,255,.3);transform:translateY(-2px);}
+.challenge-icon{font-size:1.5rem;flex-shrink:0;}
+.challenge-title{font-weight:700;font-size:.87rem;color:var(--white);margin-bottom:.28rem;}
+.challenge-desc{font-size:.76rem;color:var(--text);opacity:.58;line-height:1.5;}
+.dates-strip{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem;}
+.date-chip{background:rgba(86,0,117,.18);border:1px solid rgba(196,0,255,.18);border-radius:8px;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;font-size:.76rem;color:var(--text);opacity:.8;}
+.date-chip strong{color:var(--gold);}
+/* DASHBOARD */
+#dashboard{padding:2.5rem 2.5rem 0;max-width:1200px;margin:0 auto;}
+.dash-box{background:linear-gradient(135deg,rgba(19,0,32,.95),rgba(86,0,117,.12));border:1px solid rgba(196,0,255,.18);border-radius:16px;padding:2rem;}
+.dash-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.dash-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--white);}
+.live-pill{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,50,50,.12);border:1px solid rgba(255,50,50,.35);color:#ff4444;padding:.28rem .75rem;border-radius:50px;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.live-pill::before{content:'';width:6px;height:6px;background:#ff4444;border-radius:50%;animation:pulse 1s infinite;}
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem;}
+.trow{background:rgba(255,255,255,.03);border:1px solid rgba(196,0,255,.08);border-radius:10px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:.9rem;transition:all .3s;}
+.trow:hover{border-color:rgba(196,0,255,.28);background:rgba(196,0,255,.04);}
+.trow.apex{border-color:rgba(196,0,255,.35);background:linear-gradient(135deg,rgba(86,0,117,.28),rgba(196,0,255,.07));}
+.trank{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:rgba(255,255,255,.12);min-width:28px;text-align:center;}
+.trank.g{color:var(--gold);}.trank.s{color:rgba(192,192,192,.75);}.trank.b{color:rgba(205,127,50,.75);}
+.tinfo{flex:1;min-width:0;}
+.tname{font-weight:700;font-size:.88rem;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tname.apex-n{color:var(--apex-glow);}
+.vbar-wrap{height:3px;background:rgba(255,255,255,.05);border-radius:4px;margin-top:.4rem;overflow:hidden;}
+.vbar{height:100%;background:linear-gradient(to right,var(--apex),var(--apex-glow));border-radius:4px;transition:width 1.2s ease;width:0;}
+.vbar.other{background:linear-gradient(to right,rgba(255,255,255,.1),rgba(255,255,255,.25));}
+.tvotes{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--apex-glow);font-weight:700;white-space:nowrap;}
+.tvotes.dim{color:rgba(255,255,255,.3);}
+.dash-note{font-size:.65rem;color:rgba(255,255,255,.2);font-family:'Space Mono',monospace;text-align:right;margin-top:1rem;}
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.1rem;margin-top:2.5rem;}
+.member-card{background:var(--card);border:1px solid rgba(196,0,255,.1);border-radius:12px;padding:1.7rem 1.1rem;text-align:center;transition:all .3s;position:relative;overflow:hidden;perspective:600px;transform-style:preserve-3d;}
+.member-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--apex-glow),transparent);opacity:0;transition:opacity .3s;}
+.member-card:hover{border-color:rgba(196,0,255,.38);transform:translateY(-4px);box-shadow:0 18px 38px rgba(86,0,117,.28);}
+.member-card:hover::before{opacity:1;}
+.member-card.chef{border-color:rgba(245,197,24,.32);background:linear-gradient(135deg,var(--card),rgba(86,0,60,.35));}
+.member-card.chef::before{background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:1;}
+.member-photo{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;overflow:hidden;border:2px solid rgba(196,0,255,.35);box-shadow:0 0 16px rgba(196,0,255,.25);}
+.member-photo img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.member-card.chef .member-photo{border-color:var(--gold);box-shadow:0 0 20px rgba(245,197,24,.3);}
+.chef-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.32);color:var(--gold);padding:.18rem .55rem;border-radius:50px;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.45rem;}
+.member-name{font-weight:700;font-size:.86rem;color:var(--white);line-height:1.3;margin-bottom:.32rem;}
+.member-role{font-size:.7rem;color:var(--apex-glow);font-weight:500;text-transform:uppercase;letter-spacing:1px;margin-bottom:.22rem;}
+.member-school{font-size:.65rem;color:var(--text);opacity:.4;font-family:'Space Mono',monospace;}
+/* ROBOT */
+.robot-img-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(196,0,255,.2);box-shadow:0 0 40px rgba(86,0,117,.3);margin-bottom:2rem;position:relative;background:#000;}
+.robot-img-wrap img{width:100%;display:block;max-height:520px;object-fit:contain;}
+.robot-img-caption{background:rgba(10,0,16,.7);padding:.7rem 1.2rem;font-family:'Space Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.5);border-top:1px solid rgba(196,0,255,.1);}
+.robot-specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:.85rem;margin-top:1.7rem;}
+.spec-card{background:var(--card);border:1px solid rgba(196,0,255,.1);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:.85rem;transition:all .3s;}
+.spec-card:hover{border-color:rgba(196,0,255,.28);transform:translateY(-2px);}
+.spec-icon{font-size:1.3rem;}
+.spec-label{font-size:.63rem;text-transform:uppercase;letter-spacing:1px;color:var(--text);opacity:.42;margin-bottom:.18rem;}
+.spec-value{font-weight:600;font-size:.86rem;color:var(--white);}
+.robot-cta-wrap{display:flex;justify-content:center;margin-top:2.5rem;}
+/* ROADMAP */
+.roadmap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.5rem;}
+.phase-card{background:var(--card);border:1px solid rgba(196,0,255,.1);border-radius:12px;padding:1.7rem;position:relative;overflow:hidden;transition:all .3s;}
+.phase-card:hover{border-color:rgba(196,0,255,.28);transform:translateY(-2px);box-shadow:0 0 35px rgba(86,0,117,.3);}
+.phase-num{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:rgba(196,0,255,.04);position:absolute;top:-.3rem;right:.8rem;line-height:1;pointer-events:none;}
+.phase-tag{display:inline-flex;align-items:center;gap:.32rem;padding:.22rem .7rem;border-radius:50px;font-size:.64rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.85rem;}
+.phase-tag.done{background:rgba(0,200,100,.1);color:#00c864;border:1px solid rgba(0,200,100,.25);}
+.phase-tag.ongoing{background:rgba(245,197,24,.1);color:var(--gold);border:1px solid rgba(245,197,24,.25);}
+.phase-tag.soon{background:rgba(196,0,255,.07);color:var(--apex-glow);border:1px solid rgba(196,0,255,.16);}
+.phase-title{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;color:var(--white);margin-bottom:.65rem;}
+.phase-items{list-style:none;}
+.phase-items li{font-size:.8rem;color:var(--text);opacity:.68;padding:.26rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:.42rem;}
+.phase-items li::before{content:'→';color:var(--apex-glow);font-size:.68rem;opacity:.65;}
+.progress-bar{height:3px;background:rgba(255,255,255,.04);border-radius:10px;margin-top:1.1rem;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(to right,var(--apex),var(--apex-glow));border-radius:10px;transition:width 1.5s ease;width:0;}
+/* JOURNAL */
+.journal-entry{background:var(--card);border:1px solid rgba(196,0,255,.1);border-radius:12px;overflow:hidden;margin-bottom:.85rem;transition:border-color .3s;}
+.journal-entry:hover{border-color:rgba(196,0,255,.28);}
+.journal-header{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.6rem;cursor:pointer;flex-wrap:wrap;}
+.journal-week{font-family:'Space Mono',monospace;font-size:.66rem;color:var(--apex-glow);white-space:nowrap;}
+.journal-title{font-weight:600;font-size:.88rem;color:var(--white);flex:1;min-width:120px;}
+.journal-status{padding:.2rem .6rem;border-radius:50px;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.status-done{background:rgba(0,200,100,.1);color:#00c864;border:1px solid rgba(0,200,100,.25);}
+.status-ongoing{background:rgba(245,197,24,.1);color:var(--gold);border:1px solid rgba(245,197,24,.25);}
+.journal-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.6rem;display:block!important;}
+.journal-body.open{max-height:500px;padding:0 1.6rem 1.4rem;}
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:.9rem;}
+.journal-block{background:rgba(255,255,255,.03);border-radius:8px;padding:.85rem;}
+.journal-block-title{font-size:.64rem;text-transform:uppercase;letter-spacing:1px;color:var(--apex-glow);margin-bottom:.38rem;font-family:'Space Mono',monospace;}
+.journal-block p{font-size:.78rem;color:var(--text);opacity:.68;line-height:1.6;}
+.chevron{font-size:.72rem;color:var(--apex-glow);transition:transform .3s;opacity:.52;}
+.journal-entry.open .chevron{transform:rotate(180deg);}
+/* VOTE */
+#vote{padding:3rem 2.5rem;}
+.vote-box{background:linear-gradient(135deg,rgba(86,0,117,.38),rgba(196,0,255,.1));border:1px solid rgba(196,0,255,.25);border-radius:20px;padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden;max-width:1200px;margin:0 auto;}
+.vote-box::before{content:'';position:absolute;inset:-50%;background:radial-gradient(ellipse at center,rgba(196,0,255,.06) 0%,transparent 60%);}
+.vote-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,3.5rem);letter-spacing:3px;color:var(--white);margin-bottom:.9rem;}
+.vote-sub{font-size:.92rem;color:var(--text);opacity:.68;max-width:460px;margin:0 auto 1.8rem;line-height:1.6;}
+.vote-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+/* FOOTER */
+footer{background:rgba(0,0,0,.38);border-top:1px solid rgba(196,0,255,.08);padding:2.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:3px;color:var(--white);}
+.footer-logo span{color:var(--apex-glow);}
+.footer-copy{font-size:.68rem;color:var(--text);opacity:.32;font-family:'Space Mono',monospace;}
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+/* RESPONSIVE */
+@media(max-width:900px){.compet-intro{grid-template-columns:1fr;}.challenge-grid{grid-template-columns:1fr;}}
+@media(max-width:768px){
+  nav{padding:.85rem 1.3rem;}
+  .nav-links{display:none!important;}
+  .hamburger{display:flex;}
+  section{padding:3rem 1.1rem;}
+  #competition{padding:3rem 1.1rem;}
+  #dashboard{padding:2rem 1.1rem 0;}
+  #vote{padding:2rem 1.1rem;}
+  footer{padding:1.8rem 1.1rem;flex-direction:column;text-align:center;}
+  .roadmap-grid{grid-template-columns:1fr;}
+  .journal-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .robot-specs{grid-template-columns:repeat(2,1fr);}
+  .teams-grid{grid-template-columns:1fr;}
+  .vote-box{padding:2.2rem 1.1rem;}
+  .dash-box{padding:1.1rem;}
+  .hero-btns{flex-direction:column;align-items:center;}
+  .btn-primary,.btn-secondary{width:100%;max-width:270px;text-align:center;display:block;}
+}
+@media(max-width:400px){.team-grid{grid-template-columns:1fr;}.robot-specs{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-line"></div>
+  <div class="intro-logo">APEX <span>DYNAMIS</span></div>
+  <div class="intro-sub">Olympiades de Robotique · UCAO-UUC · 2026</div>
+  <div class="intro-bar"></div>
+  <div class="intro-corner tl"></div><div class="intro-corner tr"></div>
+  <div class="intro-corner bl"></div><div class="intro-corner br"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">APEX <span>DYNAMIS</span></div>
+  <ul class="nav-links">
+    <li><a href="#competition">Compétition</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#robot">Robot</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#dashboard">Votes</a></li>
+    <li><a href="https://eventslink.diginets.site/vote-nominee.php?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40&candidat=team-apex-dynamis" target="_blank" class="nav-cta">♟ Voter</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-overlay" id="mobOverlay" onclick="closeMenu()"></div>
+<div class="mob-menu" id="mobMenu">
+  <div class="mm-head">
+    <div class="mm-logo">APEX <span>DYNAMIS</span></div>
+    <button class="mm-close" onclick="closeMenu()">✕</button>
+  </div>
+  <nav class="mm-nav">
+    <a href="#competition" onclick="closeMenu()"><span class="mm-icon">🏆</span> Compétition</a>
+    <a href="#equipe" onclick="closeMenu()"><span class="mm-icon">👥</span> L'équipe</a>
+    <div class="mm-sep"></div>
+    <a href="#robot" onclick="closeMenu()"><span class="mm-icon">🤖</span> Notre robot</a>
+    <a href="robot.html" onclick="closeMenu()"><span class="mm-icon">🔬</span> Détails techniques</a>
+    <div class="mm-sep"></div>
+    <a href="#roadmap" onclick="closeMenu()"><span class="mm-icon">📅</span> Roadmap</a>
+    <a href="#journal" onclick="closeMenu()"><span class="mm-icon">📝</span> Journal</a>
+    <a href="#dashboard" onclick="closeMenu()"><span class="mm-icon">📊</span> Classement</a>
+  </nav>
+  <a href="https://eventslink.diginets.site/vote-nominee.php?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40&candidat=team-apex-dynamis" target="_blank" class="mm-cta" onclick="closeMenu()">♟ Voter pour nous</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-badge">ORC 2026 — UCAO-UUC Bénin · Édition inaugurale</div>
+  <h1>TEAM<br><span class="glow">APEX</span><br>DYNAMIS</h1>
+  <p class="hero-slogan">« La vitesse n'est rien sans la <em>maîtrise</em> ;<br>la puissance n'est rien sans l'<em>élégance</em>. »</p>
+  <div class="hero-btns">
+    <a href="https://eventslink.diginets.site/vote-nominee.php?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40&candidat=team-apex-dynamis" target="_blank" class="btn-primary">♟ Voter pour nous</a>
+    <a href="#competition" class="btn-secondary">Découvrir la compétition</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Membres</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Robot</div></div>
+    <div class="stat"><div class="stat-num">18</div><div class="stat-label">Avr. Finale</div></div>
+    <div class="stat"><div class="stat-num">#1</div><div class="stat-label">Objectif</div></div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPÉTITION -->
+<section id="competition">
+  <div class="section-label reveal">// C'est quoi ?</div>
+  <h2 class="reveal">Les Olympiades de Robotique UCAO</h2>
+  <div class="compet-intro">
+    <div class="compet-text reveal">
+      <p>Les <strong>Olympiades de Robotique UCAO</strong> sont la première compétition de robotique universitaire au Bénin, organisée à l'<strong>UCAO-UUC</strong> de Cotonou. Cette édition inaugure le jubilé des <strong>25 ans</strong> de l'université.</p>
+      <p>Chaque équipe doit <strong>concevoir, programmer et assembler</strong> un robot autonome capable de relever deux défis techniques sur un même parcours, en compétition devant jury et public.</p>
+      <p>Les équipes sont évaluées sur les <strong>performances du robot</strong>, la qualité de leur documentation et leur capacité à présenter leur travail. Un <strong>vote populaire</strong> fait également partie du score final.</p>
+      <div class="compet-highlight">
+        <div class="compet-highlight-title">📅 Grande Finale — 18 avril 2026</div>
+        <p>Les meilleures équipes s'affrontent devant jury et public. Votre vote compte dans le classement final — soutenez Apex Dynamis !</p>
+      </div>
+    </div>
+    <div>
+      <div class="challenge-grid reveal">
+        <div class="challenge-card"><div class="challenge-icon">🏁</div><div><div class="challenge-title">Défi 1 — Suivi de ligne</div><div class="challenge-desc">Le robot suit une ligne noire avec précision et vitesse, même dans les virages serrés.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">🚧</div><div><div class="challenge-title">Défi 2 — Évitement</div><div class="challenge-desc">Des obstacles sont placés sur le parcours. Le robot les détecte et les contourne automatiquement.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">⚡</div><div><div class="challenge-title">Réactivité</div><div class="challenge-desc">Le temps de réaction est évalué. Un bon algorithme corrige la trajectoire en millisecondes.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">🗳️</div><div><div class="challenge-title">Vote populaire</div><div class="challenge-desc">Le public vote pour son équipe favorite. Ce soutien est intégré dans le score final.</div></div></div>
+      </div>
+      <div class="dates-strip reveal">
+        <div class="date-chip">🎓 Organisé par <strong>UCAO-UUC</strong></div>
+        <div class="date-chip">🏅 Édition <strong>inaugurale 2026</strong></div>
+        <div class="date-chip">📍 <strong>Cotonou</strong>, Bénin</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-box reveal">
+    <div class="dash-head"><div class="dash-title">📊 Classement des votes</div><div class="live-pill">Live</div></div>
+    <div class="teams-grid" id="teamsGrid"></div>
+    <div class="dash-note">↻ Actualisation toutes les 30s</div>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:3rem;"></div>
+
+<!-- ÉQUIPE -->
+<section id="equipe">
+  <div class="section-label reveal">// L'équipe</div>
+  <h2 class="reveal">Les 6 qui font la différence</h2>
+  <p class="section-desc reveal">6 esprits, une seule mission : construire le robot qui dominera les Olympiades de Robotique UCAO 2026.</p>
+  <div class="team-grid">
+    <div class="member-card chef reveal"><div class="member-photo"><img src="01.jpg" alt="Sèdjro Géofroy HOUNGAVOU"></div><div class="chef-badge">♟ Chef d'équipe</div><div class="member-name">Sèdjro Géofroy HOUNGAVOU</div><div class="member-role">Direction & stratégie</div><div class="member-school">UCAO-UUC — IIM 1</div></div>
+    <div class="member-card reveal"><div class="member-photo"><img src="02.jpg" alt="Abdoul Aziz SANI AMADOU"></div><div class="member-name">Abdoul Aziz SANI AMADOU</div><div class="member-role">Assistant programmeur</div><div class="member-school">UCAO-UUC — IIM1</div></div>
+    <div class="member-card reveal"><div class="member-photo"><img src="03.jpg" alt="Auracio Bertrand MARTIN-CORREA"></div><div class="member-name">Auracio Bertrand MARTIN-CORREA</div><div class="member-role">Sous-chef technique & modélisateur</div><div class="member-school">UCAO-UUC — IIM1</div></div>
+    <div class="member-card reveal"><div class="member-photo"><img src="04.jpg" alt="Farouz ATCHA"></div><div class="member-name">Farouz ATCHA</div><div class="member-role">Programmation</div><div class="member-school">UCAO-UUC — IIM1</div></div>
+    <div class="member-card reveal"><div class="member-photo"><img src="05.jpg" alt="Ruth ADIMOU"></div><div class="member-name">Ruth ADIMOU</div><div class="member-role">Design</div><div class="member-school">UCAO-UUC — IIM1</div></div>
+    <div class="member-card reveal"><div class="member-photo"><img src="06.jpg" alt="Stério MELIHO"></div><div class="member-name">Stério MELIHO</div><div class="member-role">Élaborateur & chercheur technique</div><div class="member-school">UCAO-UUC — IIM1</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROBOT -->
+<section id="robot">
+  <div class="section-label reveal">// Notre robot</div>
+  <h2 class="reveal">La machine Apex</h2>
+  <p class="section-desc reveal">Conçu pour suivre une ligne noire avec précision et contourner des obstacles en temps réel — entièrement autonome, entièrement fait par nous.</p>
+  <div class="robot-img-wrap reveal">
+    <img src="IMG-20260403-WA0004.jpg" alt="Robot Apex Dynamis — Composants annotés">
+    <div class="robot-img-caption">🤖 Robot Apex Dynamis — ESP32 · Capteurs IR · Ultrason · Moteurs DC · Li-ion 18650 · Châssis 3D</div>
+  </div>
+  <div class="challenge-grid reveal">
+        <div class="challenge-card"><div class="challenge-icon">🏁</div><div><div class="challenge-title">Défi 1 — Suivi de ligne</div><div class="challenge-desc">Le robot suit une ligne noire avec précision et vitesse, même dans les virages serrés.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">🚧</div><div><div class="challenge-title">Défi 2 — Évitement</div><div class="challenge-desc">Des obstacles sont placés sur le parcours. Le robot les détecte et les contourne automatiquement.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">⚡</div><div><div class="challenge-title">Réactivité</div><div class="challenge-desc">Le temps de réaction est évalué. Un bon algorithme corrige la trajectoire en millisecondes.</div></div></div>
+        <div class="challenge-card"><div class="challenge-icon">🗳️</div><div><div class="challenge-title">Vote populaire</div><div class="challenge-desc">Le public vote pour son équipe favorite. Ce soutien est intégré dans le score final.</div></div></div>
+      </div>
+  <div class="robot-cta-wrap reveal">
+    <a href="robot.html" class="btn-outline">🔬 Voir les détails techniques complets →</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label reveal">// Plan de bataille</div>
+  <h2 class="reveal">La roadmap</h2>
+  <p class="section-desc reveal">4 phases. Chaque étape nous rapproche de la victoire du 18 avril.</p>
+  <div class="roadmap-grid">
+    <div class="phase-card reveal"><div class="phase-num">01</div><div class="phase-tag done">✓ Terminé</div><div class="phase-title">Conception & Design</div><ul class="phase-items"><li>Analyse du cahier des charges</li><li>Choix de l'architecture technique</li><li>Sélection des composants</li><li>Schémas électroniques</li></ul><div class="progress-bar"><div class="progress-fill" data-w="100%"></div></div></div>
+    <div class="phase-card reveal"><div class="phase-num">02</div><div class="phase-tag ongoing">⚡ En cours</div><div class="phase-title">Prototypage</div><ul class="phase-items"><li>Assemblage du châssis 3D</li><li>Câblage et premiers tests</li><li>Programmation ESP32</li><li>Tests des capteurs IR & ultrason</li></ul><div class="progress-bar"><div class="progress-fill" data-w="55%"></div></div></div>
+    <div class="phase-card reveal"><div class="phase-num">03</div><div class="phase-tag soon">→ À venir</div><div class="phase-title">Tests & Optimisation</div><ul class="phase-items"><li>Tests intensifs sur piste</li><li>Calibration du PID</li><li>Optimisation évitement obstacles</li><li>Réduction du temps de réaction</li></ul><div class="progress-bar"><div class="progress-fill" data-w="0%"></div></div></div>
+    <div class="phase-card reveal"><div class="phase-num">04</div><div class="phase-tag soon">🏆 18 Avr.</div><div class="phase-title">Compétition</div><ul class="phase-items"><li>Répétitions finales</li><li>Présentation au jury</li><li>Démonstration sur piste</li><li>Victoire</li></ul><div class="progress-bar"><div class="progress-fill" data-w="0%"></div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JOURNAL -->
+<section id="journal">
+  <div class="section-label reveal">// Journal de bord</div>
+  <h2 class="reveal">Notre progression</h2>
+  <p class="section-desc reveal">Semaine par semaine, on documente notre avancée. La transparence, c'est notre force.</p>
+  <div class="journal-entry reveal open">
+    <div class="journal-header" onclick="toggleJournal(this)"><span class="journal-week">S01 — 25 Mar 2026</span><span class="journal-title">Lancement & constitution de l'équipe</span><span class="journal-status status-done">Terminé</span><span class="chevron">▼</span></div>
+    <div class="journal-body open"><div class="journal-grid">
+      <div class="journal-block"><div class="journal-block-title">✅ Ce qu'on a fait</div><p>Formation de l'équipe, définition des rôles, lecture du cahier des charges et mise en place des outils de communication.</p></div>
+      <div class="journal-block"><div class="journal-block-title">💡 Ce qu'on a appris</div><p>Compréhension des règles de la compétition, analyse des contraintes techniques du robot.</p></div>
+      <div class="journal-block"><div class="journal-block-title">⚠️ Difficultés & solutions</div><p>Coordination des emplois du temps. Solution : planning hebdomadaire partagé.</p></div>
+    </div></div>
+  </div>
+  <div class="journal-entry reveal">
+    <div class="journal-header" onclick="toggleJournal(this)"><span class="journal-week">S02 — 01 Avr 2026</span><span class="journal-title">Sélection des composants & premiers assemblages</span><span class="journal-status status-ongoing">En cours</span><span class="chevron">▼</span></div>
+    <div class="journal-body"><div class="journal-grid">
+      <div class="journal-block"><div class="journal-block-title">✅ Ce qu'on a fait</div><p>Choix de l'ESP32 comme microcontrôleur, commande des batteries Li-ion 18650, conception du châssis 3D, câblage initial.</p></div>
+      <div class="journal-block"><div class="journal-block-title">💡 Ce qu'on a appris</div><p>L'ESP32 offre plus de puissance de calcul que l'Arduino — idéal pour le PID et la gestion simultanée des capteurs IR et ultrason.</p></div>
+      <div class="journal-block"><div class="journal-block-title">⚠️ Difficultés & solutions</div><p>Optimisation du poids du châssis imprimé en 3D pour ne pas pénaliser la vitesse sur piste.</p></div>
+    </div></div>
+  </div>
+  <div class="journal-entry reveal" style="opacity:.32;pointer-events:none;">
+    <div class="journal-header"><span class="journal-week">S03 — À venir</span><span class="journal-title">Prototypage & tests sur piste</span><span class="journal-status" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.07)">Planifié</span><span class="chevron">▼</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VOTE -->
+<section id="vote" style="padding:3rem 2.5rem;">
+  <div class="vote-box reveal">
+    <div class="section-label" style="margin-bottom:1rem;">// Soutenez-nous</div>
+    <div class="vote-title">Votez pour Apex Dynamis</div>
+    <p class="vote-sub">La finale est le <strong style="color:var(--gold)">18 avril 2026</strong>. Votre vote populaire compte dans le score final. Aidez-nous à gagner !</p>
+    <div class="vote-btns">
+      <a href="https://eventslink.diginets.site/vote-nominee.php?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40&candidat=team-apex-dynamis" target="_blank" class="btn-primary">♟ Voter maintenant</a>
+      <a href="https://eventslink.diginets.site/vote-nominee.php?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40&candidat=team-apex-dynamis" target="_blank" class="btn-secondary">Soutenir l'équipe</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">APEX <span>DYNAMIS</span></div>
+  <div class="footer-copy">© 2026 Team Apex Dynamis — ORC UCAO-UUC Bénin</div>
+  <div class="footer-copy">Finale le 18 avril 2026</div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{const i=document.getElementById('intro');i.classList.add('out');setTimeout(()=>i.style.display='none',800);},2700);});
+function openMenu(){document.getElementById('mobMenu').classList.add('open');document.getElementById('mobOverlay').classList.add('open');document.getElementById('hamburger').classList.add('open');document.body.style.overflow='hidden';}
+function closeMenu(){document.getElementById('mobMenu').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+let tX=0;document.getElementById('mobMenu').addEventListener('touchstart',e=>tX=e.touches[0].clientX,{passive:true});
+document.getElementById('mobMenu').addEventListener('touchend',e=>{if(e.changedTouches[0].clientX-tX>55)closeMenu();},{passive:true});
+if(window.innerWidth>768){const tr=[];for(let i=0;i<10;i++){const d=document.createElement('div');d.style.cssText=`position:fixed;width:${5-i*.4}px;height:${5-i*.4}px;border-radius:50%;background:rgba(196,0,255,${.52-i*.05});pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 ${6-i}px rgba(196,0,255,.35);`;document.body.appendChild(d);tr.push({el:d,x:0,y:0});}let mx=0,my=0;document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});(function at(){let px=mx,py=my;tr.forEach((t,i)=>{t.x+=(px-t.x)*(.3-i*.02);t.y+=(py-t.y)*(.3-i*.02);t.el.style.left=t.x+'px';t.el.style.top=t.y+'px';px=t.x;py=t.y;});requestAnimationFrame(at);})();}
+const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';document.getElementById('hero').appendChild(cv);
+const cx=cv.getContext('2d');let W,H;function rsz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}rsz();window.addEventListener('resize',rsz);
+const ps=[];for(let i=0;i<65;i++)ps.push({x:Math.random()*1200,y:Math.random()*800,r:Math.random()*1.3+.3,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,a:Math.random()*.5+.1,c:Math.random()>.5?'196,0,255':'245,197,24'});
+(function dp(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(${p.c},${p.a})`;cx.fill();});for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<85){cx.beginPath();cx.moveTo(ps[i].x,ps[i].y);cx.lineTo(ps[j].x,ps[j].y);cx.strokeStyle=`rgba(196,0,255,${.06*(1-d/85)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(dp);})();
+const h1=document.querySelector('h1');function glitch(){h1.style.textShadow=`${(Math.random()-.5)*6}px 0 rgba(196,0,255,.8),${(Math.random()-.5)*6}px 0 rgba(245,197,24,.5)`;setTimeout(()=>h1.style.textShadow='',80);}setInterval(glitch,3500);setInterval(()=>{if(Math.random()>.72)glitch();},600);
+const io=new IntersectionObserver((entries)=>{let d=0;entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),d);d+=70;}});},{threshold:.07});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.progress-fill').forEach(bar=>{const t=bar.dataset.w;const bo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{bar.style.width=t;},300);bo.unobserve(bar);}});},{threshold:.5});bo.observe(bar);});
+function toggleJournal(h){const e=h.parentElement,b=e.querySelector('.journal-body');e.classList.toggle('open');b.classList.toggle('open');}
+if(window.innerWidth>768){document.querySelectorAll('.member-card').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;card.style.transform=`translateY(-5px) rotateX(${-y/24}deg) rotateY(${x/24}deg)`;card.style.boxShadow=`${-x/10}px ${-y/10}px 26px rgba(196,0,255,.2)`;});card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.boxShadow='';});});}
+const vb=document.querySelector('.vote-box');let gv=0,gd=1;(function pg(){gv+=.016*gd;if(gv>=1)gd=-1;if(gv<=0)gd=1;vb.style.boxShadow=`0 0 ${55+gv*38}px rgba(196,0,255,${.09+gv*.13}),inset 0 0 ${25+gv*16}px rgba(196,0,255,${.025+gv*.035})`;requestAnimationFrame(pg);})();
+document.querySelectorAll('.btn-primary,.btn-secondary,.btn-outline,.mm-cta').forEach(btn=>{btn.addEventListener('click',function(e){const rip=document.createElement('span'),rect=btn.getBoundingClientRect(),sz=Math.max(rect.width,rect.height)*2;rip.style.cssText=`position:absolute;border-radius:50%;width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px;background:rgba(255,255,255,.22);transform:scale(0);animation:rA .6s linear;pointer-events:none;`;btn.appendChild(rip);setTimeout(()=>rip.remove(),600);});});
+const ss=document.createElement('style');ss.textContent='@keyframes rA{to{transform:scale(1);opacity:0;}}@keyframes fUp{0%,100%{transform:translateY(0);opacity:.28;}50%{transform:translateY(-24px);opacity:.75;}}';document.head.appendChild(ss);
+const vs=document.getElementById('vote');vs.style.position='relative';for(let i=0;i<10;i++){const p=document.createElement('div'),sz=Math.random()*3+1.5;p.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(196,0,255,${Math.random()*.3+.1});left:${Math.random()*100}%;top:${Math.random()*100}%;animation:fUp ${Math.random()*4+4}s ease-in-out infinite;animation-delay:${Math.random()*4}s;pointer-events:none;z-index:0;`;vs.appendChild(p);}
+const TEAMS=[{name:'Apex Dynamis',apex:true},{name:'GhostBuster',apex:false},{name:'Nova Tech',apex:false},{name:'Team Pixel',apex:false},{name:'The Winners',apex:false},{name:'Wario Tech',apex:false}];
+function renderDash(data){const sorted=[...data].sort((a,b)=>(b.votes||0)-(a.votes||0));const max=Math.max(...sorted.map(t=>t.votes||0))||1;document.getElementById('teamsGrid').innerHTML=sorted.map((t,i)=>`<div class="trow ${t.apex?'apex':''}"><div class="trank ${i===0?'g':i===1?'s':i===2?'b':''}">${i+1}</div><div class="tinfo"><div class="tname ${t.apex?'apex-n':''}">${t.apex?'♟ ':''}${t.name}${t.apex?' (Nous)':''}</div><div class="vbar-wrap"><div class="vbar ${t.apex?'':'other'}" style="width:${t.votes?Math.round(t.votes/max*100):0}%"></div></div></div><div class="tvotes ${t.votes?'':'dim'}">${t.votes!=null?t.votes+'v':'—'}</div></div>`).join('');setTimeout(()=>{document.querySelectorAll('.vbar').forEach(b=>{const w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,50);});},100);}
+async function fetchDash(){try{const res=await fetch('https://eventslink.diginets.site/api/votes?slug=olympiade-de-robotique-ucao-2026-69af11ed33d40',{mode:'cors'});const json=await res.json();renderDash(TEAMS.map(t=>({...t,votes:json[t.name]||null})));}catch(e){renderDash(TEAMS.map(t=>({...t,votes:null})));}}
+renderDash(TEAMS.map(t=>({...t,votes:null})));fetchDash();setInterval(fetchDash,30000);
+</script>
+</body>
+</html>
